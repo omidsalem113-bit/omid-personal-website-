@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="سایت شخصی امید — نمونه‌ای برای معرفی، مهارت‌ها و پروژه‌ها">
+  <title>امید | سایت شخصی</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: rgba(255, 255, 255, .06);
+      --surface-strong: rgba(255, 255, 255, .1);
+      --text: #f5f7ff;
+      --muted: #b8c0d8;
+      --accent: #7c5cff;
+      --accent-2: #00d4ff;
+      --border: rgba(255, 255, 255, .12);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(124, 92, 255, .35), transparent 34rem),
+        radial-gradient(circle at 10% 25%, rgba(0, 212, 255, .18), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(11, 16, 32, .72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .logo span {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 110px 0 90px;
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2ee59d;
+      box-shadow: 0 0 16px #2ee59d;
+    }
+
+    h1 {
+      margin: 24px 0 18px;
+      font-size: clamp(2.7rem, 7vw, 5.4rem);
+      line-height: 1.25;
+      letter-spacing: -2px;
+    }
+
+    h1 .gradient {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent), #ff5ca8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .button.primary {
+      border: 0;
+      background: linear-gradient(90deg, var(--accent), #9b5cff);
+      box-shadow: 0 16px 40px rgba(124, 92, 255, .35);
+    }
+
+    .button.secondary { background: var(--surface); }
+
+    .profile-card {
+      position: relative;
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 8px);
+      background: linear-gradient(160deg, var(--surface-strong), var(--surface));
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+      overflow: hidden;
+    }
+
+    .profile-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      left: -80px;
+      bottom: -110px;
+      border-radius: 50%;
+      background: rgba(0, 212, 255, .22);
+      filter: blur(10px);
+    }
+
+    .avatar {
+      width: 104px;
+      height: 104px;
+      display: grid;
+      place-items: center;
+      border-radius: 32px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      font-size: 3rem;
+      font-weight: 900;
+      box-shadow: 0 20px 45px rgba(124, 92, 255, .4);
+    }
+
+    .profile-card h2 { margin: 24px 0 4px; font-size: 1.8rem; }
+    .profile-card p { margin: 0; color: var(--muted); }
+
+    .stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .stat {
+      padding: 14px 6px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(11, 16, 32, .35);
+    }
+
+    .stat strong { display: block; font-size: 1.25rem; }
+    .stat small { color: var(--muted); }
+
+    section { padding: 70px 0; }
+
+    .section-heading { max-width: 720px; margin-bottom: 34px; }
+    .section-heading h2 { margin: 0 0 8px; font-size: clamp(1.9rem, 4vw, 2.8rem); }
+    .section-heading p { margin: 0; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 212, 255, .45);
+      background: var(--surface-strong);
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: rgba(124, 92, 255, .18);
+      font-size: 1.55rem;
+    }
+
+    .card h3 { margin: 18px 0 6px; }
+    .card p { margin: 0; color: var(--muted); }
+    .card a { color: var(--accent-2); font-weight: 700; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .tag {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .contact {
+      padding: 46px;
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 8px);
+      background: linear-gradient(120deg, rgba(124, 92, 255, .28), rgba(0, 212, 255, .14));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .contact h2 { margin: 0 0 6px; font-size: 2rem; }
+    .contact p { margin: 0; color: var(--muted); }
+
+    footer {
+      padding: 34px 0 46px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font-size: .92rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 850px) {
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 70px; }
+      .grid { grid-template-columns: 1fr; }
+      .contact { flex-direction: column; align-items: flex-start; padding: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="ناوبری اصلی">
+      <a class="logo" href="#">امید<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">درباره من</a>
+        <a href="#skills">مهارت‌ها</a>
+        <a href="#projects">پروژه‌ها</a>
+        <a href="#contact">تماس</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <span class="eyebrow">به سایت شخصی من خوش آمدید</span>
+        <h1>سلام، من <span class="gradient">امید</span> هستم.</h1>
+        <p class="lead">
+          اینجا جایی برای معرفی خودم، مهارت‌ها و پروژه‌هایی است که روی آن‌ها کار می‌کنم.
+          این متن نمونه است و به‌راحتی می‌توانم آن را با اطلاعات واقعی خودم جایگزین کنم.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#projects">دیدن پروژه‌ها</a>
+          <a class="button secondary" href="https://github.com/omidsalem113-bit" target="_blank" rel="noopener">پروفایل GitHub</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="کارت معرفی">
+        <div class="avatar" aria-hidden="true">ا</div>
+        <h2>امید</h2>
+        <p>علاقه‌مند به یادگیری، ساختن و تجربه‌کردن ایده‌های تازه در وب.</p>
+        <div class="stats">
+          <div class="stat"><strong>۱۰</strong><small>پروژه</small></div>
+          <div class="stat"><strong>HTML</strong><small>وب</small></div>
+          <div class="stat"><strong>∞</strong><small>ایده</small></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="container reveal">
+      <div class="section-heading">
+        <h2>درباره من</h2>
+        <p>
+          این بخش را می‌توانم با چند جمله درباره مسیرم، علایقم و هدف‌هایی که دنبال می‌کنم کامل کنم.
+          فعلاً این یک نمونه آماده برای شروع است.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon" aria-hidden="true">💡</div>
+          <h3>ایده و خلاقیت</h3>
+          <p>از تبدیل ایده‌های ساده به تجربه‌های کاربردی و زیبا لذت می‌برم.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🌐</div>
+          <h3>طراحی وب</h3>
+          <p>در حال ساختن صفحه‌های وب با HTML، CSS و JavaScript هستم.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🚀</div>
+          <h3>یادگیری مداوم</h3>
+          <p>هر پروژه برای من فرصتی تازه برای یادگرفتن و بهترشدن است.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="container reveal">
+      <div class="section-heading">
+        <h2>مهارت‌ها و علایق</h2>
+        <p>این فهرست نمونه است؛ بعداً می‌توانم مهارت‌های واقعی‌ام را اینجا بنویسم.</p>
+      </div>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">طراحی رابط کاربری</span>
+        <span class="tag">ایده‌پردازی</span>
+      </div>
+    </section>
+
+    <section id="projects" class="container reveal">
+      <div class="section-heading">
+        <h2>پروژه‌ها</h2>
+        <p>چند نمونه از پروژه‌هایی که در GitHub منتشر کرده‌ام.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🖥️</div>
+          <h3>My First Website</h3>
+          <p>یکی از اولین تجربه‌های من در ساخت وب‌سایت.</p>
+          <p><a href="https://github.com/omidsalem113-bit/my-first-website" target="_blank" rel="noopener">مشاهده در GitHub ←</a></p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🧭</div>
+          <h3>Marco Polo</h3>
+          <p>پروژه‌ای وب با موضوع مارکو پولو.</p>
+          <p><a href="https://github.com/omidsalem113-bit/Marco-Polo" target="_blank" rel="noopener">مشاهده در GitHub ←</a></p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📚</div>
+          <h3>Book</h3>
+          <p>پروژه‌ای مرتبط با کتاب و محتوای وب.</p>
+          <p><a href="https://github.com/omidsalem113-bit/Book" target="_blank" rel="noopener">مشاهده در GitHub ←</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="container reveal">
+      <div class="contact">
+        <div>
+          <h2>بیایید در تماس باشیم</h2>
+          <p>برای دیدن پروژه‌ها و فعالیت‌هایم می‌توانید به پروفایل GitHub من سر بزنید.</p>
+        </div>
+        <a class="button primary" href="https://github.com/omidsalem113-bit" target="_blank" rel="noopener">رفتن به GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">ساخته‌شده با ❤️ توسط امید — <span id="year"></span></div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>
